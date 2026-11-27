@@ -16,8 +16,20 @@ description: >
 A calm, warm, direct product look. Proven on Pennypay (voice invoices, USDC payments): judges and
 users read it as "real product", not template. Next.js App Router + Tailwind v4.
 
-Read `references/recipes.md` for copy-paste code (tokens, surface, shell, layouts, orb, landing).
-Pair with `ship-guardrails` for the mistakes to avoid while building it.
+**Start here:** `references/components.md` lists every library and component with the exact
+`npx shadcn add` command or link, so you fetch the tested pieces instead of rewriting them. Then
+`references/recipes.md` has the copy-paste code (tokens, surface, shell, layouts, orb).
+Pair with `ship-guardrails`: it lists the mistakes made building this UI and how to avoid them.
+
+## Lessons from building it (don't repeat)
+
+- Sidebar scrolled away with the page → make it `fixed inset-y-0`, offset content `md:pl-64`.
+- Dashboard made the user scroll → page = `calc(100dvh - top padding)` flex column, only lists scroll, `min-h-0` on every ancestor.
+- Sidebar looked useless → give it real live data (money summary), not just two links.
+- Wallet menu went off screen / covered nav → open it upward from the footer (scoped CSS override), then open it and look.
+- Orb showed `[background noise]` and "audio too short" errors → strip sound tags, block taps under 1.2s, one plain sentence per error.
+- Swapped the old CSS orb for the shader by changing one `VoiceOrb` wrapper: wrap third-party visuals once.
+- A pivot silently dropped earlier design work → diff against the last styled commit before rewriting a page.
 
 ## Principles
 
@@ -111,7 +123,7 @@ orb alone: always a text caption under it ("Tap and say the invoice" / "Listenin
 
 ## Landing page structure
 
-1. **Hero** on the live mesh gradient (glow colours fading into paper): one-sentence outcome headline
+1. **Hero** (`TwistingRibbon` in brand colours behind it; `AwwwardsNav` on top): one-sentence outcome headline
    ("Get paid by foreign clients in seconds, not days."), one supporting line with inline
    USDC/Solana logos, **one** CTA. Right side: the *thought animation*: the orb "speaks" a sentence
    into a thought bubble, key words highlight, fly into invoice fields, a PAID stamp lands. Respect
@@ -120,7 +132,7 @@ orb alone: always a text caption under it ("Tap and say the invoice" / "Listenin
 3. **Cost section**: honest comparison table (bank/PayPal vs you): fee, FX, time. Real figures with
    sources.
 4. **Features bento**: surface tiles, sponsor/tool logos as small monochrome icons, no stock photos.
-5. **Closing band**: the promise restated in 6-8 words + the CTA.
+5. **Closing band** on the `HeroBackground` mesh gradient (glow colours fading into paper): the promise restated in 6-8 words + the CTA.
 6. Footer with 3 short columns.
 
 ## Copy rules
